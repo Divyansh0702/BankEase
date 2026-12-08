@@ -55,6 +55,8 @@ npm run dev
 
 The frontend is served at `http://localhost:5173`. The API defaults to `http://localhost:8080`; override it with `VITE_API_BASE_URL` in `frontend/.env.local` if needed.
 
+For production, deploy the Spring Boot backend to a Java-capable hosting service; pushing its source to GitHub alone does not run the API. Set `VITE_API_BASE_URL` in Vercel to the deployed backend's HTTPS base URL (without a trailing slash), then redeploy the frontend. On the backend host, set `FRONTEND_ORIGIN` to the exact Vercel origin, such as `https://bankease-inky.vercel.app` (no trailing slash). These are different URLs: the frontend calls the backend, and the backend allows requests from the frontend origin.
+
 ## Authentication and ownership
 
 Send the returned JWT as `Authorization: Bearer <token>` for protected routes. Customer endpoints derive ownership from the authenticated principal; the client cannot set account ownership, balances, account numbers, or roles. Registration always creates `CUSTOMER`. ADMIN users must be provisioned through a trusted operator process; there is no public role-promotion endpoint. Financial write endpoints require an `Idempotency-Key` header of 8 to 100 characters. Keep the same key when retrying the same request.
