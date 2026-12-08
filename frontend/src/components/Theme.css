@@ -1,0 +1,158 @@
+/* ==========================================================================
+   BankEase Theme Components & System Refinements
+   Theme Toggle, Dark/Light Transitions & Surface Adaptations
+   ========================================================================== */
+
+/* Theme Toggle Button */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  color: var(--text-main);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  background: var(--surface-soft);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  transition: transform 300ms ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(20deg);
+}
+
+/* Desktop Toolbar */
+.bank-desktop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  height: 58px;
+  padding: 0 clamp(20px, 3.5vw, 48px);
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bank-desktop-toolbar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bank-desktop-toolbar span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 2px var(--success-soft), 0 0 8px var(--success);
+  animation: pulse-dot 2.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+/* Mobile Header Theme Toggle Override */
+.bank-mobile-header .theme-toggle {
+  width: 36px;
+  height: 36px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.bank-mobile-header .theme-toggle:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Dark Mode Transitions & Fine-Tuning */
+:root[data-theme="dark"] .bank-sidebar {
+  background: #090e1a;
+  border-right-color: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="dark"] .summary-card,
+:root[data-theme="dark"] .account-card,
+:root[data-theme="dark"] .quick-action,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .workspace-form,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .admin-metric {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="dark"] .summary-card:hover,
+:root[data-theme="dark"] .quick-action:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+:root[data-theme="dark"] .data-table th {
+  background: #111a2e;
+  color: #94a3b8;
+  border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .data-table td {
+  border-bottom-color: var(--border-subtle);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .data-table tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme="dark"] .beneficiary-row,
+:root[data-theme="dark"] .confirm-box {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .bank-button.secondary {
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .bank-button.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-hover);
+}
