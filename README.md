@@ -1,4 +1,4 @@
-# BankEase Phase 2 + 3
+# BankEase
 
 BankEase is a simulated net-banking application with customer account management, internal transfers, bill payments, illustrative loan services, simulated deposits, transaction history, and ADMIN operations. No banking network, payment gateway, email, or SMS provider is connected. This project makes no banking certification or regulatory-compliance claim.
 
